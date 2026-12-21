@@ -1,4 +1,4 @@
-# Shambhu Flowers
+# Shubham Rose Flowers
 
 Customer-only rose storefront.
 
