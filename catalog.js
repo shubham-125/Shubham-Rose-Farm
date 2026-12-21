@@ -2,7 +2,7 @@ window.ROSE_CATALOG = [
   {
     "id": "bordex",
     "name": "Bordex",
-    "price": 250,
+    "price": 300,
     "description": "A striking rose with deep red petals.",
     "photos": [
       "Bordex.jpeg"
@@ -11,7 +11,7 @@ window.ROSE_CATALOG = [
   {
     "id": "hot-shot",
     "name": "Hot Shot",
-    "price": 250,
+    "price": 300,
     "description": "A deep pink rose with raspberry tones.",
     "photos": [
       "Hot Shot.jpeg"
@@ -20,7 +20,7 @@ window.ROSE_CATALOG = [
   {
     "id": "jumelia",
     "name": "Jumelia",
-    "price": 250,
+    "price": 300,
     "description": "A rose with delicate pink and cream tones.",
     "photos": [
       "Jumelia.jpeg"
@@ -29,7 +29,7 @@ window.ROSE_CATALOG = [
   {
     "id": "peach-avalanche",
     "name": "Peach Avalanche",
-    "price": 250,
+    "price": 300,
     "description": "A rose with peach and cream tones.",
     "photos": [
       "Peach Avalanche.jpeg"
@@ -38,7 +38,7 @@ window.ROSE_CATALOG = [
   {
     "id": "revival",
     "name": "Revival",
-    "price": 250,
+    "price": 300,
     "description": "A charming rose with large pink petals.",
     "photos": [
       "Revival.jpeg"
@@ -47,7 +47,7 @@ window.ROSE_CATALOG = [
   {
     "id": "white-avalanche",
     "name": "White Avalanche",
-    "price": 250,
+    "price": 300,
     "description": "A delicate rose with white petals.",
     "photos": [
       "White Avalanche.jpeg"
