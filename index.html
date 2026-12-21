@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21191b">
+  <meta name="description" content="Explore the fresh roses at Shambhu Flowers. Call or WhatsApp us to check availability.">
+  <title>Shambhu Flowers | Fresh Roses</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="index.html#collection">Skip to collection</a>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="rose-mark" viewBox="0 0 48 58">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 36c-1 7-1 13-5 20M23 42c-7-8-14-7-19-6 4 8 10 12 18 11M24 45c4-8 11-11 19-11-3 8-9 13-20 15"/>
+        <path d="M24 37c-8-1-14-6-16-14l-2-7 7 3c-1-7 3-12 9-15 2 3 4 4 7 5 5 0 10 3 12 8l-4 5c-1 8-6 13-13 15Z"/>
+        <path d="M13 19c2 7 6 12 13 14M16 14c1 5 5 8 10 11 6-1 10-5 12-10M22 9c-5 4-5 9 0 13 4 1 8-1 10-5 0-4-3-7-7-7-3 2-4 5-2 8l5 1"/>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M7 3 4 5c-1 1 0 6 4 10s9 6 11 5l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="whatsapp" viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7.5 7.5 9c.5 3.5 3.5 6.5 7 7l1.5-1.5-2.5-1.5-1 1a8 8 0 0 1-3.5-3.5l1-1L9 7.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <div class="masthead" id="home">
+    <header class="site-header">
+      <a class="brand" href="index.html#home" aria-label="Shambhu Flowers home">
+        <svg class="brand-mark"><use href="#rose-mark"/></svg>
+        <span><strong>Shambhu Flowers</strong></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main menu">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#collection">Roses</a>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#location">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="contact-trigger" href="tel:+918087462897"><svg><use href="#phone"/></svg><span>Call</span></a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+      </div>
+    </header>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile menu" hidden>
+      <a href="index.html#home">Home</a><a href="index.html#collection">Roses</a><a href="index.html#about">About Us</a><a href="index.html#location">Contact</a>
+    </nav>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo" id="hero-photo" role="img" aria-label="Rose photographs"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <h1 id="hero-title">Fresh Roses<span>Beautiful Stories.</span></h1>
+        <p>Every colour has its own charm. Explore the rose varieties at Shambhu Flowers.</p>
+        <div class="hero-price" id="hero-price" hidden></div>
+        <div class="hero-actions">
+          <a class="primary-btn" href="index.html#collection">Explore Roses <svg><use href="#arrow"/></svg></a>
+          <a class="text-btn" href="https://wa.me/918087462897" target="_blank" rel="noopener noreferrer"><svg><use href="#whatsapp"/></svg> WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-caption" id="hero-caption" hidden>
+        <span class="caption-line"></span><span id="slide-count"></span>
+        <span id="slide-name"></span>
+        <button id="slide-pause" class="slide-control" type="button" aria-pressed="false">Pause</button>
+      </div>
+    </section>
+  </div>
+  <main id="customer-content">
+    <section class="collection section-wrap" id="collection" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="collection-title">Our Roses<span class="heading-dot">.</span></h2>
+        </div>
+        <p>Explore our rose varieties. Open a variety to explore its photo gallery.</p>
+      </div>
+      <div class="price-strip"><span>Rose varieties</span><strong>Prices per kg</strong></div>
+      <div id="rose-grid" class="rose-grid"></div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-photo"><img src="All.jpeg" alt="A collection of roses in different colours" loading="lazy"></div>
+      <div class="about-copy">
+        <div class="eyebrow section-eyebrow"><span class="rule"></span> About Shambhu Flowers</div>
+        <h2 id="about-title">Our love for<br>roses.</h2>
+        <p>Discover our collection of rose varieties. Call or WhatsApp us for availability.</p>
+        <a href="index.html#location" class="outline-btn">Contact & Location <svg><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <section class="location section-wrap" id="location" aria-labelledby="location-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow section-eyebrow"><span class="rule"></span> Visit Us</div>
+          <h2 id="location-title">Contact & Location<span class="heading-dot">.</span></h2>
+        </div>
+        <p>Find us on the map or get in touch directly.</p>
+      </div>
+      <div class="location-layout">
+        <div class="contact-card">
+          <svg class="contact-mark"><use href="#rose-mark"/></svg>
+          <h3>Shambhu Flowers</h3>
+          <p class="contact-person">Shantaram Bhujbal</p>
+          <p>Alephata, Maharashtra</p>
+          <a class="contact-number" href="tel:+918087462897">8087462897</a>
+          <div class="contact-actions">
+            <a class="dark-btn" href="tel:+918087462897"><svg><use href="#phone"/></svg> Call</a>
+            <a class="outline-btn" href="https://wa.me/918087462897" target="_blank" rel="noopener noreferrer"><svg><use href="#whatsapp"/></svg> WhatsApp</a>
+          </div>
+        </div>
+        <div class="map-panel">
+          <iframe title="Shambhu Flowers on Google Maps" src="https://maps.google.com/maps?q=19.189279,74.096497&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <a class="map-link" href="https://maps.app.goo.gl/zSv2brQh4vEnVp3c6" target="_blank" rel="noopener noreferrer">Get directions on Google Maps ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <main id="gallery-view" class="gallery-page section-wrap" hidden>
+    <a class="back-link" href="index.html#collection">← All roses</a>
+    <div id="gallery-content"></div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="brand" href="index.html#home"><svg class="brand-mark"><use href="#rose-mark"/></svg><span><strong>Shambhu Flowers</strong></span></a>
+      <a href="tel:+918087462897">Shantaram Bhujbal · 8087462897</a>
+      <a href="index.html#home">Home ↑</a>
+    </div>
+  </footer>
+  <dialog id="photo-dialog" class="photo-dialog" aria-label="Rose photo viewer">
+    <button class="icon-close" id="close-photo" aria-label="Close photo"><svg><use href="#close"/></svg></button>
+    <img id="dialog-photo" alt="">
+    <div class="photo-controls">
+      <button id="previous-photo" type="button">← Previous</button>
+      <span id="photo-count"></span>
+      <button id="next-photo" type="button">Next →</button>
+    </div>
+  </dialog>
+</body>
+</html>
