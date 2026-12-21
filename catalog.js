@@ -6,7 +6,6 @@ window.ROSE_CATALOG = [
     "description": "A striking rose with deep red petals.",
     "photos": [
       "bordex (9).png"
-      "Bordex.jpeg"
     ]
   },
   {
