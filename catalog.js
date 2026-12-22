@@ -1,24 +1,5 @@
 window.ROSE_CATALOG = [
-  {
-    "id": "bordex",
-    "name": "Bordex",
-    "price": 300,
-    "description": "A striking rose with deep red petals.",
-    "photos": [
-      "bordex (9).png",
-      "bordex (10).png"
-    ]
-  },
-  {
-    "id": "hot-shot",
-    "name": "Hot Shot",
-    "price": 300,
-    "description": "A deep pink rose with raspberry tones.",
-    "photos": [
-      "hotshot.png"
-    ]
-  },
-  {
+    {
     "id": "jumelia",
     "name": "Jumelia",
     "price": 300,
@@ -28,7 +9,36 @@ window.ROSE_CATALOG = [
       "jumelia (6).png"
     ]
   },
-  {
+    {
+    "id": "revival",
+    "name": "Revival",
+    "price": 300,
+    "description": "A charming rose with large pink petals.",
+    "photos": [
+      "revival (9).png",
+      "revival (5).png"
+    ]
+  },
+    {
+    "id": "white-avalanche",
+    "name": "White Avalanche",
+    "price": 300,
+    "description": "A delicate rose with white petals.",
+    "photos": [
+      "white (4).png",
+      "white (10).png"
+    ]
+  },
+    {
+    "id": "hot-shot",
+    "name": "Hot Shot",
+    "price": 300,
+    "description": "A deep pink rose with raspberry tones.",
+    "photos": [
+      "hotshot.png"
+    ]
+  },
+    {
     "id": "peach-avalanche",
     "name": "Peach Avalanche",
     "price": 300,
@@ -39,23 +49,13 @@ window.ROSE_CATALOG = [
     ]
   },
   {
-    "id": "revival",
-    "name": "Revival",
-    "price": 300,
-    "description": "A charming rose with large pink petals.",
+    "id": "bordex",
+    "name": "Bordex",
+    "price": 200,
+    "description": "A striking rose with deep red petals.",
     "photos": [
-      "revival (9).png",
-      "revival (5).png"
-    ]
-  },
-  {
-    "id": "white-avalanche",
-    "name": "White Avalanche",
-    "price": 300,
-    "description": "A delicate rose with white petals.",
-    "photos": [
-      "white (4).png",
-      "white (10).png"
+      "bordex (9).png",
+      "bordex (10).png"
     ]
   }
 ];
