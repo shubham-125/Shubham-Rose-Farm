@@ -1,7 +1,6 @@
 const grid = document.querySelector("#rose-grid");
 const banner = document.querySelector("#hero-photo");
 const caption = document.querySelector("#hero-caption");
-const heroPrice = document.querySelector("#hero-price");
 const pauseButton = document.querySelector("#slide-pause");
 const params = new URLSearchParams(location.search);
 const roseId = params.get("rose");
@@ -12,6 +11,7 @@ let paused = false;
 let slideTimer;
 const priceText = price => "₹" + Number(price).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 const digits = n => String(n).padStart(2, "0");
+const roseColorClass = name => "rose-color-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -33,11 +33,12 @@ function showSlide(index) {
   banner.children[slideIndex]?.classList.remove("active");
   slideIndex = index % slides.length;
   banner.children[slideIndex].classList.add("active");
-  const rose = slides[slideIndex].rose;
-  banner.setAttribute("aria-label", rose.name + " rose");
-  document.querySelector("#slide-name").textContent = rose.name;
+  const slide = slides[slideIndex];
+  banner.setAttribute("aria-label", slide.name);
+  const slideName = document.querySelector("#slide-name");
+  slideName.textContent = slide.name;
+  slideName.className = roseColorClass(slide.name);
   document.querySelector("#slide-count").textContent = digits(slideIndex + 1) + " / " + digits(slides.length);
-  heroPrice.replaceChildren(document.createTextNode(priceText(rose.price) + " "), element("span", "", "/ 1 kg"));
 }
 function updateSlideTimer() {
   clearInterval(slideTimer);
@@ -52,10 +53,9 @@ pauseButton.addEventListener("click", () => {
   updateSlideTimer();
 });
 document.addEventListener("visibilitychange", updateSlideTimer);
-function renderBanner(roses) {
-  const ordered = [...roses].sort((a, b) => Number(b.id === "revival") - Number(a.id === "revival"));
-  slides = ordered.flatMap(rose => rose.photos.map(path => ({ rose, path })));
-  caption.hidden = heroPrice.hidden = !slides.length;
+function renderBanner() {
+  slides = window.HOMEPAGE_PHOTOS || [];
+  caption.hidden = !slides.length;
   pauseButton.hidden = slides.length < 2;
   slides.forEach(slide => banner.append(photo(slide.path, "", "hero-slide")));
   if (slides.length) showSlide(0);
@@ -77,12 +77,15 @@ function renderRoses(roses) {
     imageLink.append(element("span", "card-number", digits(index + 1)));
     const body = element("div", "card-body");
     const footer = element("div", "card-footer");
-    const price = element("strong", "", priceText(rose.price) + " ");
-    price.append(element("small", "", "/ 1 kg"));
     const link = element("a", "gallery-link", "View gallery ↗");
     link.href = galleryUrl(rose.id);
-    footer.append(price, link);
-    body.append(element("h3", "", rose.name), footer);
+    footer.append(link);
+    const titleRow = element("div", "card-title-row");
+    titleRow.append(
+      element("h3", roseColorClass(rose.name), rose.name),
+      element("span", "card-price", priceText(rose.price) + " / 1 kg")
+    );
+    body.append(titleRow, footer);
     card.append(imageLink, body);
     grid.append(card);
   });
@@ -118,14 +121,14 @@ function renderGallery(rose) {
     content.append(element("h1", "", "Rose not found"), element("p", "", "Return to all roses to explore our available varieties."));
     return;
   }
-  document.title = rose.name + " | Shambhu Flowers";
+  document.title = rose.name + " | Shubham Rose Farm";
   galleryPhotos = rose.photos;
   galleryName = rose.name;
   document.querySelector("#previous-photo").hidden = galleryPhotos.length < 2;
   document.querySelector("#next-photo").hidden = galleryPhotos.length < 2;
   const heading = element("div", "gallery-heading");
   const copy = element("div", "gallery-copy");
-  copy.append(element("p", "eyebrow section-eyebrow", "Rose gallery"), element("h1", "", rose.name));
+  copy.append(element("p", "eyebrow section-eyebrow", "Rose gallery"), element("h1", roseColorClass(rose.name), rose.name));
   if (rose.description) copy.append(element("p", "gallery-description", rose.description));
   const contact = element("div", "gallery-contact");
   contact.append(element("strong", "gallery-price", priceText(rose.price) + " / 1 kg"));
@@ -155,7 +158,7 @@ function renderGallery(rose) {
 function loadCatalog() {
   const roses = window.ROSE_CATALOG;
   if (galleryView) renderGallery(roses.find(rose => rose.id === roseId));
-  else { renderRoses(roses); renderBanner(roses); }
+  else { renderRoses(roses); renderBanner(); }
 }
 document.querySelector(".hero").hidden = galleryView;
 document.querySelector("#customer-content").hidden = galleryView;

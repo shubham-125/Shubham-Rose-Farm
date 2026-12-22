@@ -11,7 +11,7 @@ window.ROSE_CATALOG = [
   },
     {
     "id": "revival",
-    "name": "Revival",
+    "name": "Pink - Revival",
     "price": 300,
     "description": "A charming rose with large pink petals.",
     "photos": [
@@ -31,7 +31,7 @@ window.ROSE_CATALOG = [
   },
     {
     "id": "hot-shot",
-    "name": "Hot Shot",
+    "name": "Dark Pink - Hotshot",
     "price": 300,
     "description": "A deep pink rose with raspberry tones.",
     "photos": [
@@ -50,7 +50,7 @@ window.ROSE_CATALOG = [
   },
   {
     "id": "bordex",
-    "name": "Bordex",
+    "name": "Red - Bordex",
     "price": 200,
     "description": "A striking rose with deep red petals.",
     "photos": [
